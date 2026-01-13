@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechWise — Diário da Transformação Digital</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="TechWise — Diário da Transformação Digital de Amanda Ribeiro. Artigos, insights e aprendizados sobre Microsoft 365, Azure e produtividade.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="brand">TechWise <span>— Diário da Transformação Digital</span></h1>
+      <nav class="nav">
+        <button class="nav-link active" data-view="feed">Feed</button>
+        <button class="nav-link" data-view="new">Novo</button>
+        <button class="nav-link" data-view="about">Sobre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- FEED -->
+    <section id="view-feed" class="view view--active">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar por título, conteúdo ou tag..." />
+        <select id="tagFilter">
+          <option value="">Filtrar por tag</option>
+        </select>
+      </div>
+
+      <div id="posts" class="grid"></div>
+      <p id="emptyState" class="muted" hidden>Nenhum post encontrado. Crie o primeiro no botão “Novo”.</p>
+    </section>
+
+    <!-- NOVO POST -->
+    <section id="view-new" class="view">
+      <form id="postForm" class="card form">
+        <h2>📝 Novo post</h2>
+        <label>
+          Título
+          <input id="title" type="text" required maxlength="120" placeholder="Ex.: Produtividade com Microsoft 365 + Copilot" />
+        </label>
+
+        <label>
+          Tags (separe por vírgula)
+          <input id="tags" type="text" placeholder="Ex.: Word, Copilot, Azure, Segurança" />
+        </label>
+
+        <label>
+          Conteúdo
+          <textarea id="content" rows="10" required placeholder="Escreva seu artigo, resumo de aula ou insight do dia."></textarea>
+        </label>
+
+        <div class="form-row">
+          <label class="checkbox">
+            <input id="pin" type="checkbox" />
+            Fixar no topo
+          </label>
+          <button type="submit" class="btn-primary">Publicar</button>
+        </div>
+      </form>
+      <div class="card hint">
+        <strong>Dica:</strong> depois você pode editar/excluir via menu ou pelo modal do post (botão “Ler”).
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="view-about" class="view">
+      <div class="card">
+        <h2>Sobre o TechWise</h2>
+        <p>
+          O <strong>TechWise — Diário da Transformação Digital</strong> é meu espaço de estudos e prática sobre o ecossistema Microsoft
+          (Microsoft 365, Teams, OneDrive, SharePoint, Azure, Segurança, Copilot e mais). Aqui salvo artigos, notas e ideias para evoluir sempre.
+        </p>
+        <ul class="bullets">
+          <li>📚 <strong>Feed</strong>: posts com busca e filtro por tags.</li>
+          <li>🧠 <strong>Novo</strong>: crie publicações (armazenadas no seu navegador).</li>
+          <li>🏷️ <strong>Tags</strong>: categorize por produto/tema (ex.: Word, Teams, Azure).</li>
+        </ul>
+        <p class="muted">Os dados ficam no <code>localStorage</code>. Para publicar, envie esses arquivos para o GitHub Pages.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <small>© <span id="year"></span> TechWise — Diário da Transformação Digital • Amanda Ribeiro</small>
+    </div>
+  </footer>
+
+  <!-- Modal para visualizar post -->
+  <dialog id="postModal" class="modal">
+    <article class="modal-content">
+      <header class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button id="closeModal" class="icon-btn" aria-label="Fechar">✕</button>
+      </header>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div id="modalBody" class="modal-body"></div>
+      <footer class="modal-footer">
+        <button id="editBtn" class="btn">Editar</button>
+        <button id="deleteBtn" class="btn-danger">Excluir</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
